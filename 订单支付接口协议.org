@@ -8,7 +8,7 @@ POST
 {
  “userId”:11231, //用户id
  “productId”:12311,//产品id
- “channle”:”alipay”,//支付渠道,传值见ping++开发文档https://www.pingxx.com/document/api#api-charges，或者项目中的cn.thinkjoy.zgk.market.enumerate枚举
+ “channle”:”alipay”,//支付渠道,传值见ping++开发文档https://www.pingxx.com/document/api#api-charges，或者项目中的                cn.thinkjoy.zgk.market.enumerate枚举
  “amount”:4860,//订单金额
   “productNumber”:10,//商品个数
   “productPrice”:486 //商品单价
@@ -17,14 +17,87 @@ POST
 
 4.	响应参数
 {
- “code”:200,
+ “code”:200, //200:成功；其他见错误参数表
  “msg”:”下单成功”
 
 }
-5.	附录 
-参数说明表
 
-* * 200 成功
-* * 其他参数，见错误参数表
  
 
+二.获取用户订单列表
+1.接口地址
+ /order/getUserOrderList
+2.请求方式
+  GET
+3.请求参数
+ {
+  "userId":1123 , //用户id
+  "pageNo":1 ,//页码
+  "pageSize":10,//页面展示数
+}
+4.响应参数
+ [{
+   “userId”:11231, //用户id
+ “productId”:12311,//产品id
+ “channle”:”alipay”,//支付渠道,传值见ping++开发文档https://www.pingxx.com/document/api#api-charges，或者项目中的                cn.thinkjoy.zgk.market.enumerate枚举
+ “amount”:4860,//订单金额
+  “productNumber”:10,//商品个数
+  “productPrice”:486 //商品单价
+   "createDate":1123131131,//时间戳
+  "orderNo":"jfadj1-13131990"//订单编号
+ },
+ {
+  .....
+}
+  .....
+]
+
+三.获取订单详情
+1.接口地址
+/order/getOrderInfo
+2.请求类型
+GET
+3.请求参数
+{
+ "orderNo":"123jfajfka"//订单编号
+}
+4.响应参数
+{
+“userId”:11231, //用户id
+ “productId”:12311,//产品id
+ “channle”:”alipay”,//支付渠道,传值见ping++开发文档https://www.pingxx.com/document/api#api-charges，或者项目中的                cn.thinkjoy.zgk.market.enumerate枚举
+ “amount”:4860,//订单金额
+  “productNumber”:10,//商品个数
+  “productPrice”:486 //商品单价
+   "createDate":1123131131,//时间戳
+  "orderNo":"jfadj1-13131990"//订单编号
+}
+
+四.支付订单
+
+ 1.请求地址
+/pay/payOrder
+2.请求类型
+POST
+3.请求参数
+{
+ "orderNo":"1faj131231",//订单编号
+ "amount":4860,//订单金额
+ "userId":12311,//用户id
+ "channel":”alipay”,//支付渠道,传值见ping++开发文档https://www.pingxx.com/document/api#api-charges，或者项目中的                cn.thinkjoy.zgk.market.enumerate枚举
+ "subject":"智高卡至尊版"//商品名称
+ "body":"智高考是一款....."//商品简介
+}
+4.响应参数
+成功：
+
+  返回charge对象的JSON格式，charge对象见ping++开发文档https://www.pingxx.com/document/api#api-charges
+
+错误：
+  
+  返回错误参数，详见错误参数说明
+
+
+五.退款接口
+
+//待实现，根据需求来
