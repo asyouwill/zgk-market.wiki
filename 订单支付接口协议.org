@@ -1,0 +1,30 @@
+一．	订单接口
+
+1.	接口地址
+/order/commitOrder
+2.	请求方式
+POST
+3.	请求参数
+{
+ “userId”:11231, //用户id
+ “productId”:12311,//产品id
+ “channle”:”alipay”,//支付渠道,传值见ping++开发文档https://www.pingxx.com/document/api#api-charges，或者项目中的cn.thinkjoy.zgk.market.enumerate枚举
+ “amount”:4860,//订单金额
+  “productNumber”:10,//商品个数
+  “productPrice”:486 //商品单价
+  
+}
+
+4.	响应参数
+{
+ “code”:200,
+ “msg”:”下单成功”
+
+}
+5.	附录 
+参数说明表
+
+* * 200 成功
+* * 其他参数，见错误参数表
+ 
+
